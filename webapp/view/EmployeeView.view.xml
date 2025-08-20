@@ -1,0 +1,56 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="project2.controller.EmployeeView">
+ 
+    <Page title="Employees - CRUD with OData">
+        <content>
+            <VBox>
+                <HBox justifyContent="SpaceBetween">
+                    <Button text="Create Employee" icon="sap-icon://add" class="sapUiSmallMargin" press=".onOpenCreateDialog" type="Accept"/>
+                    <Button text="Go to Batch Operations" icon="sap-icon://navigation-right-arrow" class="sapUiSmallMargin" press=".onNavToBatch"/>
+                </HBox>
+                
+                
+ 
+                <Table id="employeeTable"
+                       inset="false"
+                       items="{/Employees}"
+                       growing="true"
+                       growingScrollToLoad="true">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Employee List"/>
+                            <!-- <ToolbarSpacer/> -->
+                            <!-- <Button text="Batch Read" press=".onBatchRead"/>
+                            <Button text="Batch Create" press=".onBatchCreate"/> -->
+                        </Toolbar>
+                    </headerToolbar>
+ 
+                    <columns>
+                        <Column><Text text="EmployeeID"/></Column>
+                        <Column><Text text="First Name"/></Column>
+                        <Column><Text text="Last Name"/></Column>
+                        <Column><Text text="Title"/></Column>
+                        <Column hAlign="Center"><Text text="Actions"/></Column>
+                    </columns>
+ 
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{EmployeeID}"/>
+                                <Text text="{FirstName}"/>
+                                <Text text="{LastName}"/>
+                                <Text text="{Title}"/>
+                                <HBox justifyContent="Center" alignItems="Center" width="100%">
+                                    <Button text="Edit" icon="sap-icon://edit" class="sapUiTinyMarginBegin" press=".onOpenEditDialog" type="Emphasized"/>
+                                    <Button text="Delete" icon="sap-icon://delete" class="sapUiTinyMarginBegin" press=".onDeletePress" type="Reject"/>
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
